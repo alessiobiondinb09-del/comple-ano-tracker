@@ -17,7 +17,7 @@ export const TARGETS=[
  {sprite:5,name:'CRAMPO HYROX',kind:'malus',points:0,badge:'STOP 1s',color:'#c6a5ff',line:'Ti sei inchiodato, pollo!'},
  {sprite:8,name:'CHEF INSPECTOR',kind:'malus',points:0,badge:'NO COMBO 3s',color:'#c6a5ff',line:'Combo sospesa per 3 secondi. Controllo qualità fallito.'},
  {sprite:1,name:'SUNDAY MAN',kind:'bonus',points:0,badge:'+3s',color:'#5be3ed',line:'Tre secondi extra!'},
- {sprite:null,name:'BOSS DELLE TORTE',kind:'boss',points:0,badge:'COLPISCI!',color:'#ffda4c',line:'Aleyellow incassa.'}
+ {sprite:null,name:'Black-ALE',kind:'boss',points:0,badge:'COLPISCI!',color:'#ffda4c',line:'Black-ALE incassa.'}
 ];
 export const RULES_VERSION='boost-clear-v81';
 export function boostSchedule(seed){
