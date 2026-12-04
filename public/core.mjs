@@ -17,16 +17,16 @@ jackpot:{name:'ALEYELLOW JACKPOT',badge:'+150',hint:'LEGGENDA! +150 punti base.'
 excel:{name:'EXCEL ERROR',badge:'−50',hint:'CERCA.VERT ti ha tradito.',icon:'📉',sprite:7,color:'#ff717e'},
 cramp:{name:'CRAMPO HYROX',badge:'−20 / STOP 1S',hint:'Ti sei inchiodato, pollo!',icon:'💥',sprite:5,color:'#ff717e'}
 };
-export const RULES_VERSION='boost-boss-v72';
+export const RULES_VERSION='boost-boss-v76';
 export function boostSchedule(seed){
  let state=(seed^0x73a9f51d)>>>0;
  const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  const phases=[
  {start:0,end:10000,gap:25,types:[0,0,1,1,2,2,3,3,4,5,6,6,6,0,1],powers:{0:'time',1:'turbo',3:'shield',6:'excel'}},
  {start:10000,end:20000,gap:25,types:[0,0,0,1,1,1,2,2,2,3,3,3,4,4,5,5,6,6,6,6],powers:{2:'chef',4:'double',5:'jackpot',6:'cramp'}},
- {start:20000,end:25000,gap:25,types:[0,0,1,1,2,2,3,3,4,5,6,6,6],powers:{}},
- {start:25000,end:30000,gap:20,types:[4,4,4,4,4,4,4,4,4,6,6],powers:{},boss:true},
- {start:30000,end:33000,gap:25,types:[0,1,2,3,4,6,6,6],powers:{}}
+ {start:20000,end:25000,gap:20,types:[0,0,1,1,2,2,3,3,4,5,6,6],powers:{}},
+ {start:25000,end:30000,gap:20,types:[4,4,4,4,4,4,4,4,4,6],powers:{},boss:true},
+ {start:30000,end:33000,gap:20,types:[0,1,2,3,4,6,6],powers:{}}
  ];
  let last=-1;const rounds=[];
  for(const phase of phases){
