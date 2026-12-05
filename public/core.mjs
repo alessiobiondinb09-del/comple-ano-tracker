@@ -22,7 +22,7 @@ export const TARGETS=[
  {sprite:2,name:'PANNOCCHIA RADIOATTIVA',kind:'points',points:500,badge:'+500',color:'#a7ff69',line:'PANNOCCHIA RADIOATTIVA! +500 BASE'},
  {sprite:8,name:'EXCEL CHEF 404',kind:'malus',points:0,badge:'NO COMBO 3s',color:'#c6a5ff',line:'EXCEL CHEF 404: combo bloccata!'}
 ];
-export const RULES_VERSION='boost-mutation-v104';
+export const RULES_VERSION='boost-finale-v107';
 export const MADNESS_POINTS=[15,35,75,150];
 export function comboMultiplier(combo,chaos=false){return chaos&&combo>=15?3:combo>=10?2:combo>=5?1.5:1;}
 export function boostSchedule(seed,chaos=false,mutation=false,easy=false){
@@ -66,17 +66,17 @@ export function boostSchedule(seed,chaos=false,mutation=false,easy=false){
  }
  if(seed%12===0){const egg=rounds.find(r=>r.start>=20000&&r.start<25000&&r.type===1);if(egg)egg.egg=true;}return rounds;
 }
-export function evaluateBoost(seed,taps,chaos=false,mutation=false,easy=false,hybridBoost=false){
+export function evaluateBoost(seed,taps,chaos=false,mutation=false,easy=false,hybridBoost=false,finalPower=false){
  if(!Array.isArray(taps)||taps.length>100)throw Error('Registro partita non valido.');
  const rounds=boostSchedule(seed,chaos,mutation,easy);let score=0,hits=0,latency=0,prev=-1000,duration=30000,lockUntil=0,comboLockUntil=0,lastDelta=0,lastEffect=null,combo=0,bestCombo=0,bossHits=0,bombsHit=0,chefHits=0,eggFound=false,previousRound=-1,bossDefeated=false;const seen=new Set();
  for(const a of taps){if(!a||!Number.isInteger(a.id)||!Number.isInteger(a.cell)||!Number.isInteger(a.ms))throw Error('Tocco non valido.');
  const r=rounds[a.id];if(!r||seen.has(a.id)||a.cell!==r.cell||a.ms<r.start+65||a.ms>=r.end||a.ms>=duration||a.ms-prev<75||a.ms<lockUntil||(r.boss&&bossDefeated))throw Error('Sequenza di tocchi non valida.');
  for(let j=previousRound+1;j<r.id;j++){if(TARGETS[rounds[j].type].kind==='points')combo=0;}
- previousRound=r.id;seen.add(a.id);prev=a.ms;const k=TARGETS[r.type];let p=hybridBoost&&mutation&&r.type===11?1000:chaos&&r.type<4?MADNESS_POINTS[r.type]:k.points;lastEffect=null;
+ previousRound=r.id;seen.add(a.id);prev=a.ms;const k=TARGETS[r.type];let p=hybridBoost&&mutation&&r.type===11?(finalPower?2000:1000):chaos&&r.type<4?MADNESS_POINTS[r.type]:k.points;lastEffect=null;
  if(k.kind==='negative'||k.kind==='malus'){combo=0;bombsHit++;if(r.type===6){lockUntil=a.ms+1000;lastEffect='stop';}if(r.type===7||r.type===12){comboLockUntil=a.ms+3000;lastEffect='combo-stop';}}
- else {hits++;latency+=a.ms-r.start;if(k.kind==='points'){if(a.ms>=comboLockUntil){combo++;bestCombo=Math.max(bestCombo,combo);p=Math.round(p*comboMultiplier(combo,chaos));}else combo=0;if(chaos&&a.ms-r.start<=220){p+=25;lastEffect='speed';}if(r.type===1)chefHits++;if(r.egg)eggFound=true;}
- if(k.kind==='bonus'){duration=33000;lastEffect='time';}
- if(r.boss){bossHits++;if(bossHits===(mutation?(easy?5:8):7)){bossDefeated=true;p=mutation?(hybridBoost?2000:1000):chaos?500:200;}}}
+ else {hits++;latency+=a.ms-r.start;if(k.kind==='points'){if(a.ms>=comboLockUntil){combo++;bestCombo=Math.max(bestCombo,combo);p=Math.round(p*comboMultiplier(combo,chaos));}else combo=0;if(chaos&&a.ms-r.start<=220){p+=finalPower?100:25;lastEffect='speed';}if(r.type===1)chefHits++;if(r.egg)eggFound=true;}
+ if(k.kind==='bonus'){duration=33000;if(finalPower)p=500;lastEffect='time';}
+ if(r.boss){bossHits++;if(bossHits===(mutation?(easy?5:8):7)){bossDefeated=true;p=mutation?(hybridBoost?(finalPower?4000:2000):1000):chaos?500:200;}}}
  score+=p;lastDelta=p;
  }return {score,hits,latency:hits?Math.round(latency/hits):30000,duration,lockUntil,comboLockUntil,lastDelta,lastEffect,combo,bestCombo,bossHits,bossDefeated,bombsHit,chefHits,chefTotal:rounds.filter(r=>r.type===1&&r.start<duration).length,eggFound};
 }
