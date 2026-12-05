@@ -19,16 +19,16 @@ export const TARGETS=[
  {sprite:1,name:'SUNDAY MAN',kind:'bonus',points:0,badge:'+3s',color:'#5be3ed',line:'Tre secondi extra!'},
  {sprite:null,name:'Black-ALE',kind:'boss',points:0,badge:'COLPISCI!',color:'#ffda4c',line:'Black-ALE incassa.'}
 ];
-export const RULES_VERSION='boost-clear-v81';
+export const RULES_VERSION='boost-launch-v93';
 export function boostSchedule(seed){
  let state=(seed^0x73a9f51d)>>>0;
  const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  const phases=[
  {start:0,end:10000,gap:25,types:[0,0,0,0,1,1,1,2,2,3,4,4,5,6,8]},
- {start:10000,end:20000,gap:25,types:[0,0,0,0,0,1,1,1,1,2,2,2,3,3,4,4,5,5,6,7]},
- {start:20000,end:25000,gap:20,types:[0,0,0,1,1,1,2,2,3,4,5,7]},
- {start:25000,end:30000,gap:20,types:[9,9,9,9,9,9,9,9,9,4]},
- {start:30000,end:33000,gap:20,types:[0,1,1,2,3,5,7]}
+ {start:10000,end:20000,gap:25,types:[0,0,0,0,0,1,1,1,1,2,2,2,3,3,4,5,6,7]},
+ {start:20000,end:25000,gap:20,types:[0,0,0,1,1,1,2,2,3,4,7]},
+ {start:25000,end:30000,gap:10,types:[9,9,9,9,9,9,9,9,9,4]},
+ {start:30000,end:33000,gap:10,types:[0,1,1,2,3,5,7]}
  ];
  let last=-1;const rounds=[];
  for(const phase of phases){
